@@ -1,0 +1,21 @@
+name: Build and Save Weaviate Image
+
+on:
+  workflow_dispatch: # 允许手动触发
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pull Weaviate image
+        run: docker pull semitechnologies/weaviate:1.27.0
+
+      - name: Save image to tar.gz
+        run: docker save semitechnologies/weaviate:1.27.0 | gzip > weaviate-1.27.0.tar.gz
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: weaviate-image
+          path: weaviate-1.27.0.tar.gz
+          retention-days: 1 # 只保留1天，节省存储
